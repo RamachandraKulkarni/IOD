@@ -1,0 +1,292 @@
+/* Join Hero */
+.join-hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.join-hero__background {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg, rgba(139, 21, 56, 0.8), rgba(26, 60, 42, 0.9)),
+        url('https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -2;
+}
+
+.join-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center bottom, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+    z-index: -1;
+}
+
+.join-hero__content {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-lg);
+}
+
+.join-hero__content h1 {
+    margin-bottom: var(--space-md);
+}
+
+.join-hero__content p {
+    font-size: 1.25rem;
+    color: var(--color-gold);
+}
+
+/* Benefits Section */
+.benefits {
+    background: var(--color-gray-900);
+}
+
+.benefits h2 {
+    margin-bottom: var(--space-3xl);
+}
+
+.benefits__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-xl);
+}
+
+.benefit-card {
+    text-align: center;
+    padding: var(--space-2xl);
+}
+
+.benefit-card__icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-lg);
+}
+
+.benefit-card h3 {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-cream);
+    margin-bottom: var(--space-md);
+}
+
+/* Join Form Section */
+.join-form-section {
+    background: linear-gradient(180deg, var(--color-gray-900), var(--color-forest-deep));
+}
+
+.join-form__wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-3xl);
+    align-items: start;
+}
+
+.join-form__info h2 {
+    margin-bottom: var(--space-xl);
+}
+
+.join-form__info>p {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-2xl);
+}
+
+.join-form__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    font-size: 0.95rem;
+}
+
+.contact-item span:first-child {
+    font-size: 1.25rem;
+}
+
+.contact-item a {
+    color: var(--color-gold);
+}
+
+.join-form__social h4 {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+    color: var(--color-cream);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(245, 230, 200, 0.1);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    transition: all var(--transition-base);
+}
+
+.social-links a:hover {
+    background: var(--color-devil-primary);
+}
+
+/* Form Styles */
+.join-form__form {
+    background: rgba(26, 60, 42, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(245, 230, 200, 0.1);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2xl);
+}
+
+.form-group {
+    margin-bottom: var(--space-xl);
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-cream);
+    margin-bottom: var(--space-sm);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: var(--space-md);
+    background: rgba(245, 230, 200, 0.08);
+    border: 1px solid rgba(245, 230, 200, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-cream-dark);
+    opacity: 0.6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background: rgba(245, 230, 200, 0.12);
+}
+
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23f5e6c8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-md) center;
+}
+
+.form-group select option {
+    background: var(--color-gray-900);
+    color: var(--color-cream);
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-cream-dark);
+    transition: color var(--transition-fast);
+}
+
+.checkbox-label:hover {
+    color: var(--color-cream);
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-devil-primary);
+    cursor: pointer;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Form Success */
+.form-success {
+    text-align: center;
+    padding: var(--space-3xl);
+}
+
+.form-success__icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: var(--space-xl);
+}
+
+.form-success h3 {
+    font-family: var(--font-body);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-cream);
+    margin-bottom: var(--space-md);
+}
+
+.form-success p {
+    font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .join-form__wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .join-form__info {
+        text-align: center;
+    }
+
+    .join-form__contact {
+        align-items: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}

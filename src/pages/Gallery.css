@@ -1,0 +1,199 @@
+/* Gallery Hero */
+.gallery-hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.gallery-hero__background {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(135deg, rgba(107, 68, 35, 0.7), rgba(10, 10, 10, 0.95)),
+        url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    z-index: -2;
+}
+
+.gallery-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center bottom, transparent 0%, rgba(10, 10, 10, 0.9) 100%);
+    z-index: -1;
+}
+
+.gallery-hero__content {
+    text-align: center;
+    padding: var(--space-4xl) var(--space-lg);
+}
+
+.gallery-hero__content h1 {
+    margin-bottom: var(--space-md);
+}
+
+.gallery-hero__content p {
+    font-size: 1.25rem;
+    color: var(--color-gold);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    background: var(--color-gray-900);
+}
+
+.gallery-grid__masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    aspect-ratio: 4/3;
+}
+
+.gallery-item:nth-child(3n+1) {
+    aspect-ratio: 3/4;
+}
+
+.gallery-item:nth-child(5) {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: var(--space-lg);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.gallery-item:hover .gallery-item__overlay {
+    opacity: 1;
+}
+
+.gallery-item__overlay h3 {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-cream);
+    margin-bottom: var(--space-xs);
+}
+
+.gallery-item__overlay span {
+    font-size: 0.85rem;
+    color: var(--color-gold);
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: var(--space-2xl);
+    cursor: pointer;
+}
+
+.lightbox__content {
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+    cursor: default;
+}
+
+.lightbox__content img {
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: var(--radius-lg);
+}
+
+.lightbox__info {
+    text-align: center;
+    padding: var(--space-lg);
+}
+
+.lightbox__info h3 {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-cream);
+    margin-bottom: var(--space-xs);
+}
+
+.lightbox__info span {
+    color: var(--color-gold);
+}
+
+.lightbox__close {
+    position: absolute;
+    top: var(--space-xl);
+    right: var(--space-xl);
+    width: 50px;
+    height: 50px;
+    background: rgba(245, 230, 200, 0.1);
+    border: 1px solid rgba(245, 230, 200, 0.2);
+    border-radius: 50%;
+    color: var(--color-cream);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox__close:hover {
+    background: var(--color-devil-primary);
+    border-color: var(--color-devil-primary);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .gallery-grid__masonry {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item:nth-child(5) {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .gallery-grid__masonry {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item,
+    .gallery-item:nth-child(3n+1) {
+        aspect-ratio: 4/3;
+    }
+}

@@ -1,0 +1,16 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding-top: 80px;
+  /* Account for fixed navbar */
+}
+
+/* Smooth page transitions */
+.main>div {
+  min-height: calc(100vh - 80px);
+}

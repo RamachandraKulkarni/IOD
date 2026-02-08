@@ -1,0 +1,186 @@
+.footer {
+    background: linear-gradient(180deg, var(--color-gray-900) 0%, var(--color-black) 100%);
+    border-top: 1px solid rgba(245, 230, 200, 0.1);
+    padding: var(--space-4xl) 0 var(--space-xl);
+}
+
+.footer__content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+}
+
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.footer__logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.footer__title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-cream);
+}
+
+.footer__tagline {
+    color: var(--color-gold);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.footer__heading {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-cream);
+    margin-bottom: var(--space-lg);
+}
+
+.footer__links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.footer__link {
+    color: var(--color-cream-dark);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+    display: inline-block;
+}
+
+.footer__link:hover {
+    color: var(--color-gold);
+    transform: translateX(5px);
+}
+
+.footer__social-icons {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(245, 230, 200, 0.1);
+    border-radius: 50%;
+    font-size: 1.25rem;
+    transition: all var(--transition-base);
+}
+
+.footer__social-link:hover {
+    background: var(--color-devil-primary);
+}
+
+.footer__newsletter p {
+    color: var(--color-cream-dark);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-md);
+}
+
+.footer__form {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.footer__input {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(245, 230, 200, 0.1);
+    border: 1px solid rgba(245, 230, 200, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    transition: all var(--transition-fast);
+}
+
+.footer__input::placeholder {
+    color: var(--color-cream-dark);
+}
+
+.footer__input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background: rgba(245, 230, 200, 0.15);
+}
+
+.footer__btn {
+    padding: var(--space-sm) var(--space-lg);
+    background: linear-gradient(135deg, var(--color-devil-primary), var(--color-devil-dark));
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.footer__btn:hover {
+    background: linear-gradient(135deg, var(--color-devil-light), var(--color-devil-primary));
+}
+
+.footer__bottom {
+    max-width: 1200px;
+    margin: var(--space-3xl) auto 0;
+    padding: var(--space-xl) var(--space-lg) 0;
+    border-top: 1px solid rgba(245, 230, 200, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer__bottom p {
+    font-size: 0.85rem;
+    color: var(--color-gray-700);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer__content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .footer__content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer__brand {
+        align-items: center;
+    }
+
+    .footer__social-icons {
+        justify-content: center;
+    }
+
+    .footer__form {
+        flex-direction: column;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        gap: var(--space-sm);
+        text-align: center;
+    }
+}
